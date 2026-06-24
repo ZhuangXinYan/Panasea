@@ -1,0 +1,275 @@
+﻿@{
+    ViewData["Title"] = "编辑配置";
+    Layout = "_layout";
+}
+
+@section style {
+    <style>
+        .el-select {
+            width: 100%;
+        }
+
+        .avatar-uploader .el-upload {
+            border: 1px dashed #d9d9d9;
+            border-radius: 6px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .avatar-uploader .el-upload:hover {
+                border-color: #409EFF;
+            }
+
+        .avatar-uploader-icon {
+            font-size: 28px;
+            color: #8c939d;
+            width: 178px;
+            height: 178px;
+            line-height: 178px;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 178px;
+            height: 178px;
+            display: block;
+        }
+
+        .el-select-dropdown {
+            z-index: 100001 !important;
+        }
+
+    </style>
+}
+
+<div style="margin-top: -1em;"><br></div>
+<div class="vue-box">
+    <div class="c-panel">
+        <!-- 表单 -->
+        <el-form size="mini" :model="model" label-width="120px" status-icon :rules="rules" ref="model">
+            <el-form-item label="参数名称：" prop="KeyName">
+                <el-input v-model.trim="model.KeyName" maxlength="40" show-word-limit></el-input>
+            </el-form-item>
+            <el-form-item label="类型：" prop="KeyType">
+                <el-select id="KeyType" v-model="model.KeyType" placeholder="请选择类型" clearable
+                @@change="handleTypeChange" @@clear="handleTypeSelectClear">
+                    <el-option v-for="item in ConfigTypeSelectOptions"
+                               :key="item.value"
+                               :label="item.text"
+                               :value="item.value">
+                    </el-option>
+                </el-select>
+            </el-form-item>
+            <el-form-item label="参数值：" prop="Value" v-show="model.KeyType == 0 || model.KeyType == 1">
+                <el-input v-model.trim="model.Value"></el-input>
+            </el-form-item>
+            <el-form-item label="上传图片：" v-show="model.KeyType == 2">
+                <el-upload class="avatar-uploader" accept="image/*"
+                           action="/SaConfig/SaConfig/Upload?group=SaConfig"
+                           :show-file-list="false"
+                           :on-success="uploadSuccess"
+                           :before-upload="beforeUpload">
+                    <el-image v-if="model.Value" :src="model.Value" class="avatar"></el-image>
+                    <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+                    <div class="el-upload__tip" slot="tip" style="color:red;">文件大小建议小于{{ImageLenght}}M</div>
+                </el-upload>
+            </el-form-item>
+            <el-form-item label="图文内容：" v-show="model.KeyType == 3">
+                <el-card>
+                    <div ref="editorElem"></div>
+                </el-card>
+            </el-form-item>
+            <el-form-item label="上传视频：" v-show="model.KeyType == 4">
+                <el-upload class="avatar-uploader" accept="video/*"
+                           action="/SaConfig/SaConfig/Upload?group=SaConfig"
+                           :show-file-list="false"
+                           :on-success="uploadSuccess"
+                           :before-upload="beforeVideoUpload">
+                    <video v-if="model.Value" :src="model.Value" class="avatar" controls></video>
+                    <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+                    <div class="el-upload__tip" slot="tip" style="color:red;">视频大小建议小于{{StreamMediaLenght}}M</div>
+                </el-upload>
+            </el-form-item>
+            <el-form-item label="描述：">
+                <el-input type="textarea" v-model.trim="model.Description" maxlength="200" :rows="5"></el-input>
+            </el-form-item>
+            <el-form-item label="&emsp;">
+                <el-button type="primary" icon="el-icon-check" @@click="ok()">确定</el-button>
+            </el-form-item>
+        </el-form>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        new Vue({
+            el: '.vue-box',
+            data: {
+                model: {
+                    Id: 0,
+                    Value:''
+                },
+                rules: {
+                    KeyType: [{ required: true, message: '请选择类别', trigger: 'change' }],
+                    KeyName: [{ required: true, message: '请输入参数名称', trigger: 'blur' }],
+                    Value: [{ required: true, message: '请输入参数值', trigger: 'blur' }],
+                },
+                ConfigTypeSelectOptions:[],
+                StreamMediaLenght:10,
+                ImageLenght:4,
+                richText:''
+            },
+            methods: {
+                GetModel: function () {
+                    var self = this;
+                    if (parent.app.EditModel.Id > 0) {
+                        var model1 = parent.app.EditModel;                       
+                        this.richText = model1.Value;
+                        model1.Value = '';
+                        self.model = model1;
+                        
+                        if (model1.KeyType == 3 && this.editor === undefined) {
+                            setTimeout(() => {
+                                this.createEditor();
+                                this.editor.txt.html(this.richText);
+                            }, 100)
+                        } else {
+                            model1.Value = this.richText;
+                        }
+                    }
+                    console.log(self.model);
+                },
+                ok: function () {
+                    var self = this;
+                    if(self.model.KeyType == 1 && !(/^-?\d+$/.test(self.model.Value))){
+                        this.$message.error('参数值应为数字！');
+                        return false;
+                    }
+                    if (self.model.KeyType == 3) {
+                        self.model.Value = self.editor.txt.html();                        
+                    }
+                    this.$refs['model'].validate((flgs) => {
+                        if (!flgs) {
+                            return false;
+                        }
+                        sa.ajax('/SaConfig/SaConfig/EditConfig', { view: this.model }, function (res) {
+                            sa.alert(res.Message, res.Status, function () {
+                                if (res.Status) {
+                                    parent.app.f5();
+                                    sa.closeCurrIframe();
+                                }
+                            });
+                        }.bind(this));
+                    });
+                } ,
+                //产品类别选项
+                GetConfigTypeSelectOptions: function () {
+                    var self = this;
+                    sa.ajax("/SaConfig/SaConfig/GetConfigTypeSelectOptions", {}, function (res) {
+                        self.ConfigTypeSelectOptions = res;
+                    }, { type: "get" });
+                },
+                handleTypeChange: function (value) {
+                    this.model.Value = null;
+                    if (value == 3 && this.editor === undefined) {
+                        this.createEditor();
+                    }
+                    if (this.editor != undefined && value != 3) {
+                        this.editor.txt.html("");
+                    }
+                },
+                handleTypeSelectClear:function() {
+                    this.model.Value = "";
+                },
+                // 创建编辑器
+                createEditor() {
+                    var E = window.wangEditor;
+                    this.editor = new E(this.$refs.editorElem); //创建富文本实例
+                    this.editor.customConfig.uploadImgTimeout = 3 * 60 * 1000; // 设置超时时间 3分钟
+                    this.editor.customConfig.menus = [
+                        'head', 'fontSize', 'fontName', 'italic', 'underline', 'strikeThrough', 'foreColor',
+                        'backColor', 'link', 'list',
+                        'justify', 'quote', 'emoticon', 'image', 'table', 'code', 'undo', 'redo' // 重复
+                    ];
+                    this.editor.customConfig.debug = true; // debug模式
+                    this.editor.customConfig.uploadImgServer = '/Upload/SaConfig/1';
+                    this.editor.customConfig.uploadFileName = 'myFileName'; // 图片流name
+                    this.editor.customConfig.uploadImgHooks = {
+                    };
+                    this.editor.customConfig.uploadImgHooks = {
+                        customInsert: function (insertImg, result, editor) {
+                            // 图片上传并返回结果，自定义插入图片的事件（而不是编辑器自动插入图片！！！）
+                            // insertImg 是插入图片的函数，editor 是编辑器对象，result 是服务器端返回的结果
+                            // 举例：假如上传图片成功后，服务器端返回的是 {url:'....'} 这种格式，即可这样插入图片：
+                            // result 必须是一个 JSON 格式字符串！！！否则报错
+                            if (result.Status) {
+                                var resultData = result.Data.split(";");
+                                for (var i = 0; i < resultData.length; i++) {
+                                    insertImg(location.origin + resultData[i]);
+                                }
+                            }
+                        }
+                    }
+                    this.editor.customConfig.withCredentials = true; // 跨域携带cookie
+                    this.editor.customConfig.uploadImgShowBase64 = true; // 使用 base64 保存图片
+                    this.editor.customConfig.pasteTextHandle = function (content) {
+                        // content 即粘贴过来的内容（html 或 纯文本），可进行自定义处理然后返回
+                        if (content === '' && !content) return ''
+                        var str = content;
+                        str = str.replace(/<xml>[\s\S]*?<\/xml>/ig, '');
+                        /* str = str.replace(/<style>[\s\S]*?<\/style>/ig, '');*/
+                        //str = str.replace(/<\/?[^>]*>/g, '');
+                        //str = str.replace(/[ | ]*\n/g, '\n');
+                        //str = str.replace(/ /ig, '');
+                        str = str.replace(/<\/?SPANYES[^>]*>/gi, "");
+                        str = str.replace(/<\/?\w+:[^>]*>/gi, "");
+                        console.log('****', content);
+                        console.log('****', str);
+                        return str;
+                    }
+                    this.editor.create(); // 创建
+                    //editor.txt.html(content); // 为编辑器赋值
+                },
+                uploadSuccess(res, file, fileList) {
+                    if (res.Status) {
+                        this.model.Value = "";
+                        this.model.Value = res.Data;
+                        this.$forceUpdate();
+                    } else {
+                        this.$message.error('上传失败：' + res.Message);
+                    }
+                },
+                beforeVideoUpload: function (file) {
+                    var self = this;
+                    var isImg = (file.type === 'video/mp4');
+                    var isLt40M = file.size / 1024 / 1024 < self.StreamMediaLenght;
+                    if (!isImg) {
+                        sa.error('上传视频只能是MP4格式!');
+                    }
+                    if (!isLt40M) {
+                        sa.error('上传视频大小不能超过' + self.StreamMediaLenght + 'MB!');
+                    }
+                    return isImg && isLt40M;
+                },
+                beforeUpload: function (file) {
+                    var self = this;
+                    var isImg = (file.type === 'image/png');
+                    var isLt40M = file.size / 1024 / 1024 < self.ImageLenght;
+                    if (!isImg) {
+                        sa.error('上传视频只能是PNG图片格式!');
+                    }
+                    if (!isLt40M) {
+                        sa.error('上传图片大小不能超过' + self.ImageLenght + 'MB!');
+                    }
+                    return isImg && isLt40M;
+                },
+            },
+            created: function () {
+                this.GetConfigTypeSelectOptions();
+                this.GetModel();
+            }
+        })
+    </script>
+}
+

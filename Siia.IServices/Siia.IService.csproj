@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Siia.Common\Siia.Common.csproj" />
+    <ProjectReference Include="..\Siia.DataCore\Siia.DataCore.csproj" />
+    <ProjectReference Include="..\Siia.IRepository\Siia.IRepository.csproj" />
+    <ProjectReference Include="..\Siia.Model\Siia.Model.csproj" />
+    <ProjectReference Include="..\Siia.Repository\Siia.Repository.csproj" />
+  </ItemGroup>
+
+</Project>

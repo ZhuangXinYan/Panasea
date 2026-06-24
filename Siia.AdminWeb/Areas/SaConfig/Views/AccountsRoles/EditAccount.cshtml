@@ -1,0 +1,114 @@
+﻿
+@{
+    ViewData["Title"] = "EditAccount";
+    Layout = "_layout";
+}
+
+@section style{
+    <style>
+        .c-panel .el-form .el-input {
+            width: 300px;
+        }
+
+        .c-panel .el-form .el-select {
+            width: 300px;
+        }
+    </style>
+}
+
+<div style="margin-top: -1em;"><br></div>
+<div class="vue-box" style="display: none;" :style="'display: block;'">
+    <div class="c-panel">
+        <!-- 参数栏 -->
+        <el-form size="mini" :model="model" label-width="120px" status-icon :rules="rules" ref="model">
+            <el-form-item label="用户名：" prop="UserName">
+                <el-input v-model.trim="model.UserName" maxlength="50" show-word-limit clearable></el-input>
+            </el-form-item>
+            <el-form-item label="密码：" prop="PasswordStr">
+                <el-input v-model.trim="model.PasswordStr" maxlength="50" type="password" show-password show-word-limit clearable></el-input>
+            </el-form-item>
+            <el-form-item label="邮箱：">
+                <el-input size="mini" v-model="model.Email" maxlength="50" clearable></el-input>
+            </el-form-item>
+
+            <el-form-item label="角色：" prop="RoleIdList">
+                <el-select v-model="model.RoleIdList" placeholder="请选择" clearable multiple>
+                    <el-option v-for="item in RoleList"
+                               :key="item.value"
+                               :label="item.text"
+                               :value="item.value">
+                    </el-option>
+                </el-select>
+            </el-form-item>
+
+            <el-form-item label="&emsp;">
+                <el-button type="primary" icon="el-icon-check" @@click="ok()">确定</el-button>
+            </el-form-item>
+
+        </el-form>
+    </div>
+</div>
+
+@section Scripts{
+    <script type="text/javascript">
+        new Vue({
+            el: '.vue-box',
+            data: {
+                model: {
+                    Id:0,
+                    PasswordStr:''
+                },
+                rules: {
+                    UserName:
+                        [
+                            { required: true, message: '请输入用户名', trigger: 'blur' },
+                            { min: 2, max: 20, message: '长度在 2 到 50 个字符', trigger: 'blur' }
+                        ],
+                    PasswordStr: [
+                        { required: false, trigger: 'blur' },
+                        { min: 8, max: 20, message: '密码长度8-20位', trigger: 'blur' },
+                        {
+                            pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,20}$/,
+                            message: '必须包含大小写字母、数字和特殊字符',
+                            trigger: 'blur'
+                        }
+                    ],
+                    RoleIdList: [{ required: true, message: '请选择', trigger: 'change' }],
+                },
+                RoleList:[]
+            },
+            methods: {
+                GetModel: function () {
+                    var self = this;
+                    if (parent.app.EditModel.Id > 0) {
+                        self.model = parent.app.EditModel; 
+                    } 
+                },
+                ok: function () {
+                    this.$refs['model'].validate((flgs) => {
+                        if (!flgs) {
+                            return false;
+                        }                       
+                        sa.ajax('/SaConfig/AccountsRoles/EditAccounts', { view: this.model }, function (res) {
+                            sa.alert(res.Message, res.Status, function () {
+                                parent.app.f5();
+                                sa.closeCurrIframe();
+                            });
+                        }.bind(this));
+                    });
+                },
+                GetRoleList: function () {
+                    var self = this;
+                    sa.ajax("/SaConfig/AccountsRoles/GetRoleList", {}, function (res) {
+                        self.RoleList = res;
+                    }, { type: "get" });
+                }
+            },
+            created: function () {
+                this.GetRoleList();
+                this.GetModel();               
+            }
+        })
+    </script>
+}
+

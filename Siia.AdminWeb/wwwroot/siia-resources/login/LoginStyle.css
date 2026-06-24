@@ -1,0 +1,49 @@
+﻿/* 背景图片 */
+#particles-js {
+    background-image: url('/siia-resources/login/bg.jpg');
+}
+
+/* 样式调整 */
+.login-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    width: inherit;
+    height: 100%;
+    pointer-events: none;
+}
+
+.login {
+    height: auto;
+    padding: 50px 30px;
+    position: static;
+    margin: 0 auto !important;
+    pointer-events: all;
+}
+
+.login-top {
+    margin-top: 0px;
+    margin-bottom: 30px;
+}
+
+.logo-img {
+    /*width: 150px;
+    height: 50px;*/
+    vertical-align: middle;
+    position: relative;
+    top: -3px;
+    margin-left: -20px;
+    margin-right: -5px;
+}
+
+.logo-img {
+    display: none;
+}
+
+.login-button {
+    width: 270px;
+}
+
+.sk-rotating-plane {
+}

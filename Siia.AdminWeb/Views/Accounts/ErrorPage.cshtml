@@ -1,0 +1,75 @@
+﻿
+@{
+    ViewData["Title"] = "系统异常";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section style{
+    <style type="text/css">
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body, .content-box {
+            height: 100%;
+        }
+
+        .content-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #EEE;
+        }
+
+        .tips-box {
+            text-align: center;
+            margin-top: -100px;
+        }
+
+        .xian {
+            width: 600px;
+            height: 2px;
+            margin: 40px auto 30px auto;
+            background-color: #515151;
+        }
+
+        .error-icon {
+            width: 250px;
+            height: 250px;
+        }
+
+        .error-tips {
+            font-size: 22px;
+            font-weight: 700;
+            color: #515151;
+        }
+
+        .go-index {
+            display: none;
+        }
+    </style>
+}
+
+<div class="content-box">
+    <div class="tips-box">
+        <p>
+            <img src="~/static/img/kulian.png" />
+        </p>
+        <div class="xian"></div>
+        <p class="error-tips">
+            <span>@ViewBag.Code - 服务器好像出了点问题</span>
+            <span class="go-index">, 你可以：<a href="/home/index">回到首页</a></span>
+        </p>
+    </div>
+</div>
+
+@section Scripts{
+
+    <script type="text/javascript">
+        // 是否显示回到首页
+        if (parent == window) {
+            document.querySelector('.go-index').style.display = 'inline';
+        }
+    </script>
+}

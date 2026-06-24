@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="5.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="5.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Siia.AutofacIoc\Siia.AutofacIoc.csproj" />
+    <ProjectReference Include="..\Siia.Common\Siia.Common.csproj" />
+    <ProjectReference Include="..\Siia.IRepository\Siia.IRepository.csproj" />
+    <ProjectReference Include="..\Siia.Model\Siia.Model.csproj" />
+    <ProjectReference Include="..\Siia.RedisCache\Siia.RedisCache.csproj" />
+    <ProjectReference Include="..\Siia.Repository\Siia.Repository.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="SiiaFengLing\" />
+  </ItemGroup>
+
+</Project>

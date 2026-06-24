@@ -1,0 +1,43 @@
+﻿
+@{
+    ViewData["Title"] = "首页";
+    Layout = "_layout";
+}
+
+@section style{
+
+}
+
+<div style="margin-top: -1em;" title="防止margin向下击穿"><br></div>
+<div class="vue-box" style="display: none;" :style="'display: block;'">
+    <div class="c-panel">
+        {{user.Phone}},  <h1> welcome !!!  </h1>
+    </div>
+</div>
+
+@section Scripts{
+
+    <script>
+        var app = new Vue({
+            el: '.vue-box',
+            data: {
+                user: {
+                }
+            },
+            methods: {
+                getUser: function () {
+                    var self = this;
+                    sa.ajax("/home/GetInfo", {}, function (res) {
+                        self.user = res;
+                    }, { type: "get" });
+                }
+            },
+            created: function () {
+                this.getUser();
+            }
+        })
+
+    </script>
+
+}
+

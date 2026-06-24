@@ -1,0 +1,39 @@
+html,body {
+    padding: 0;
+    margin: 0;
+    background-color: #fff;
+}
+.flex-row,.flex-column {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.flex-column {
+    flex-direction: column;
+}
+p {
+    margin: 0;
+}
+.top img {
+    width: 100%;
+}
+.navBox {
+    justify-content: space-between;
+    padding: 0.3rem 0.54rem;
+    flex-wrap: wrap;
+    min-height: calc(100vh - 4.4rem);
+    background-size: 100% auto;
+    align-content: flex-start;
+}
+.nav {
+    font-size: 0.3rem;
+    margin-bottom: 1rem;
+    width: 3rem;
+    height: 2.5rem;
+    color: #000;
+}
+.nav img{
+    width: 1.96rem;
+    margin-bottom: 0.1rem;
+    border-radius: 50%;
+}

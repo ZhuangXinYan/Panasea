@@ -1,0 +1,140 @@
+﻿
+@{
+    ViewData["Title"] = "编辑菜单";
+    Layout = "_layout";
+}
+@section style{
+    <style>
+        .c-panel .el-form .el-input {
+            width: 200px;
+        }
+
+        .c-panel .el-form .el-input-number {
+            width: 200px;
+        }
+        .c-panel .el-form .el-select {
+            width: 200px;
+        }
+    </style>
+}
+
+<div style="margin-top: -1em;"><br></div>
+
+<div class="vue-box" style="display: none;" :style="'display: block;'">
+    <div class="c-panel">
+
+        <!-- 参数栏 -->
+        <el-form size="mini" :model="model" label-width="110px" status-icon :rules="rules" ref="model">
+
+            <el-form-item label="父节点菜单：">
+                <el-cascader v-model="model.ParentNode"
+                             :options="options"
+                             :props="{ expandTrigger: 'hover',checkStrictly:true }"
+                             @@change="handleChange"></el-cascader>
+            </el-form-item>
+
+            <el-form-item label="菜单名称：" prop="TreeText">
+                <el-input v-model.trim="model.TreeText" maxlength="20">
+
+                </el-input>
+            </el-form-item> <el-form-item label="菜单地址：" prop="Url">
+                <el-input v-model.trim="model.Url">
+                </el-input>
+            </el-form-item>
+
+            <el-form-item label="菜单图标：" prop="Icon">
+                <el-input v-model.trim="model.Icon" clearable>
+                </el-input>
+            </el-form-item>
+
+            <el-form-item label="图标展示：" prop="Icon">
+                <span :class="model.Icon"></span>
+            </el-form-item>
+
+            <el-form-item label="排序：" prop="OrderId">
+                <el-input-number v-model="model.OrderId" controls-position="right" :min="1" label="排序:" width="100%"></el-input-number>
+            </el-form-item>
+
+            <el-form-item label="说明：" prop="Comment">
+                <el-input v-model.trim="model.Comment" maxlength="50" show-word-limit></el-input>
+            </el-form-item>
+
+            <el-form-item label="&emsp;">
+                <el-button type="default" icon="el-icon-back" @@click="sa.closeCurrIframe();" size="mini">取消</el-button>
+                <el-button type="primary" icon="el-icon-check" @@click="ok()" size="mini">确定</el-button>
+            </el-form-item>
+
+        </el-form>
+
+    </div>
+</div>
+
+@section Scripts{
+    <script type="text/javascript">
+        new Vue({
+            el: '.vue-box',
+            data: {
+                MenuData: [],
+                model: {},
+                title: "编辑菜单",
+                rules: {
+                    TreeText:
+                        [
+                            { required: true, message: '请输入菜单名称', trigger: 'blur' }
+                        ],
+                },
+                options: [],
+                parentNode: [1]
+            },
+
+            methods: {
+                GetModel: function () {
+                     var self = this;
+                    sa.ajax('/SaConfig/Menu/GetMenu/' + parent.app.EditModel.Id,{}, function (res) {
+                        console.log(res);
+                        if (res != null) {
+                            self.model =res;
+                        }// 数据
+                    }.bind(this),{ type: "get" });
+                },
+                ok: function () {
+                    var self = this;
+                    sa.ajax("/SaConfig/Menu/EditMenu", self.model, function (res) {
+                        sa.alert(res.Message, res.Status, function () {
+                            parent.app.f5();
+                            sa.closeCurrIframe();
+                        });
+                    })
+                },
+                QueryTreeSelect: function (query) {
+                    if (query == "") {
+                        return false;
+                    }
+                    var self = this;
+                    sa.ajax("/SaConfig/Menu/QueryTreeSelect", {}, function (result) {
+                        self.options = result;
+                        console.log(result);
+                    }, { type: "get" });
+                },
+                selectOne: function (event, item) {
+                    var self = this;
+                    $.each(this.MenuData, function (i, obj) {
+                        if (obj["Id"] == event) {
+                            self.model["ParentId"] = event;
+                            self.model.ParentName = obj["TreeText"];
+                        }
+                    });
+                },
+                handleChange: function (value) {
+                    this.model.ParentId = value[value.length - 1];
+                    console.log(this.model.ParentId);
+                }
+            },
+            created: function () {
+                this.QueryTreeSelect();
+                this.GetModel();
+            }
+        })
+
+    </script>
+}

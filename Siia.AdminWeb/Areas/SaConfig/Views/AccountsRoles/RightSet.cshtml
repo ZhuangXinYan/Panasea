@@ -1,0 +1,81 @@
+﻿
+@{
+    ViewData["Title"] = "权限设置";
+    Layout = "_layout";
+}
+
+<div style="margin-top: -1em;"><br></div>
+<div class="vue-box" style="display: none;" :style="'display: block;'">
+    <div class="c-panel">
+        <el-form size="mini">
+            <el-form-item>
+                <el-tree :data="data" 
+                         show-checkbox
+                         default-expand-all
+                         node-key="id"
+                         ref="tree"
+                         highlight-current
+                         :props="defaultProps">
+                </el-tree>
+            </el-form-item>
+            <el-form-item label="&emsp;">
+                <el-button @@click="SetRoleRight" size="mini" type="primary" icon="el-icon-check">保存</el-button>
+            </el-form-item>
+        </el-form>
+    </div>
+</div>
+
+@section Scripts{
+    <script type="text/javascript">
+        new Vue({
+            el: '.vue-box',
+            data: {
+                data: {},
+                defaultProps: {
+                    children: 'children',
+                    label: 'label'
+                },
+                model: {},
+                SetMenuId: []
+            },
+            methods: {
+                GetModel: function () {
+                    var self = this;
+                    self.model = parent.app.EditModel;
+                },
+                GetTreeData: function () {
+                    var self = this;
+                    sa.ajax('/SaConfig/Menu/GetAllTreeView', {}, function (res) {
+                        self.data = res;
+                        self.GetMemuIdByRoleId();
+                    }, { type: "get" });
+                },
+                SetRoleRight: function () {
+                    var keyList = this.$refs.tree.getCheckedKeys(true, true);
+                    var self = this;
+
+                    sa.ajax("/SaConfig/AccountsRoles/SetRoleRight", { menuList: keyList, roleid: self.model.Id }, function (res) {
+                        sa.alert(res.Message, res.Status, function () {
+                            parent.app.f5();
+                            sa.closeCurrIframe();
+                        });
+                    });
+
+                    console.log(keyList);
+                },
+                GetMemuIdByRoleId: function () {
+                    var self = this;
+                    sa.ajax('/SaConfig/Menu/GetMemuIdByRoleId', { roleId: self.model.Id }, function (res) {
+                        self.$refs.tree.setCheckedKeys(res);
+                        console.log(res);
+                    }, { type: "get" });
+                }
+            },
+            created: function () {
+                this.GetModel();
+                this.GetTreeData();
+            }
+        })
+
+    </script>
+}

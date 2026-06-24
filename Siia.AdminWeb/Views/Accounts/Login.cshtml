@@ -1,0 +1,164 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>登录</title>
+    <meta name="description" content="博来希亚">
+    <meta name="author" content="博来希亚" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="@Url.Content("~/siia-resources/login/style.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/siia-resources/login/reset.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/static/siia.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/siia-resources/login/LoginStyle.css")" rel="stylesheet" />
+</head>
+<body>
+
+    <div id="particles-js">
+        <div class="login-box">
+            <div class="login">
+                <div class="login-top">
+                    <img src="" class="logo-img" alt="">
+                    <span class="page-title">登录</span>
+                </div>
+                <div class="login-center clearfix">
+                    <div class="login-center-img">
+                        <img src="~/siia-resources/login/name.png" />
+                    </div>
+                    <div class="login-center-input">
+                        <input type="text" name="key" value="" placeholder="请输入账号" />
+                        <div class="login-center-input-text">账号</div>
+                    </div>
+                </div>
+                <div class="login-center clearfix">
+                    <div class="login-center-img">
+                        <img src="~/siia-resources/login/password.png" />
+                    </div>
+                    <div class="login-center-input" style="width:210px;">
+                        <input type="password" name="password" value="" id="main" placeholder="请输入密码" />
+                        <div class="login-center-input-text">密码</div>
+                    </div>
+                    <div class="login-center-img">
+                        <img src="~/siia-resources/login/eye.png" alt="" id="showText" onclick="hideShowPsw();" />
+                    </div>
+                </div>
+                <div class="login-center clearfix" style="display:flex;">
+                    <div class="login-center-img" style="flex:1;">
+                        <img alt="" id="verificationcode-image" src="~/Accounts/VerifyCode" />
+                    </div>
+                    <div class="login-center-input" style="flex: 1.3;margin-left: 0;">
+                        <input type="text" name="VerCode" value="" placeholder="请输入验证码">
+                        <div class="login-center-input-text">验证码</div>
+                    </div>
+                </div>
+                <div class="login-button">登 录</div>
+            </div>
+        </div>
+        <div class="sk-rotating-plane"></div>
+    </div>
+
+    <!-- scripts -->
+    <script src="@Url.Content("~/siia-resources/login/particles.min.js")"></script>
+    <script src="@Url.Content("~/siia-resources/login/app.js")"></script>
+    <script src="@Url.Content("~/lib/jquery/dist/jquery.min.js")"></script>
+    <script src="@Url.Content("~/lib/layer/layer.js")"></script>
+    <script src="@Url.Content("~/static/siia.js")"></script>
+    <script type="text/javascript">
+
+        // 所有参考属性
+        var page_title = '';		// 页面标题
+        var key = '';						// 默认的key
+        var password = '';
+        var verCode = '';
+        var isDebug = '@ViewBag.IsDebug';
+        // 默认的password
+        var logo_url = '@Url.Content("~/siia-resources/loginLogo.jpg")';	// logo地址，为空字符串则不显示
+
+        // 点击登录按钮
+        document.querySelector(".login-button").onclick = function () {
+            // 1、取值
+            var p = {
+                UserName: $('[name=key]').val(),
+                Password: $('[name=password]').val(),
+                VerCode: $('[name=VerCode]').val()
+            }
+            // 2、判断
+            if (p.key == '' || p.password == '') {
+                return layer.msg('请输入用户名密码');
+            }
+            if (isDebug && isDebug == 'True' && p.VerifyCode == '') {
+                return layer.msg('请输入验证码');
+            }
+            // 3、请求后台
+            sa.ajax('@Url.Content("~/accounts/UserLogin")', p, function (res) {
+
+                if (!res.Status) {
+                    sa.alert(res.Message, false);
+                    $("#verificationcode-image").trigger('click');//刷新验证码
+                    return;
+                }
+                layer.msg('登录成功，欢迎你：' + p.UserName);
+                setTimeout(function () {
+                    if (parent == window) {
+                        location.href = "@Url.Content("~/")";
+                    } else {
+                        sa.closeCurrIframe();
+                        parent.location.reload();
+                    }
+                }, 500);
+            })
+        }
+        // 你所有要改的代码全在这里   ↑↑↑↑↑
+
+    </script>
+    <script type="text/javascript">
+
+        $(function () {
+            if (window != top) {
+                top.location.href = location.href;
+            } 
+            $("#verificationcode-image").on('click', function () {
+                $(this).attr("src", "/Accounts/VerifyCode" + "?timestamp=" + (new Date()).valueOf());
+            });
+        });
+      
+        function hideShowPsw() {
+            var demoImg = document.getElementById("showText");
+            var mima = $('#main');
+            console.log(mima);
+            if (mima.attr("type") == "password") {
+                mima.attr("type","text");
+                $('#showText').attr('src', '/siia-resources/login/eye-cross.png');
+            } else {
+                mima.attr("type", "password");
+                $('#showText').attr('src', '/siia-resources/login/eye.png');
+            }
+        }
+
+        // 替换属性
+        $('.page-title').html(page_title);
+        $('title').html(page_title);
+        $('[name=key]').val(key);
+        $('[name=password]').val(password);
+        $('[name=VerCode]').val(verCode);
+        if (logo_url != null && logo_url != '') {
+            $('.logo-img').attr('src', logo_url);
+            $('.logo-img').show();
+        }
+        // 绑定回车事件
+        $('[name=password]').bind('keypress', function (event) {
+            if (event.keyCode == "13") {
+                $('.login-button').click();
+            }
+        });
+        // 绑定回车事件
+        $('[name=VerCode]').bind('keypress', function (event) {
+            if (event.keyCode == "13") {
+                $('.login-button').click();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.NodeName - 博来希亚</title>
+    <link href="@Url.Content("~/static/kj/element-ui/theme-chalk/index.css")" rel="stylesheet" />
+    <link rel="stylesheet" href="@Url.Content("~/static/element_index.css")">
+    <link rel="stylesheet" href="@Url.Content("~/siia-resources/index/theme.css")">
+    <link rel="stylesheet" href="@Url.Content("~/static/siia.css")">
+    @RenderSection("style", required: false)
+
+</head>
+<body>
+
+    @RenderBody()
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script src="@Url.Content("~/static/kj/vue.min.js")"></script>
+    <script src="@Url.Content("~/js/underscore-min.js")"></script>
+    <script type="text/javascript">
+        Vue.config.productionTip = false;
+    </script>
+    <script src="@Url.Content("~/static/kj/element-ui/index.js")"></script>
+    <script src="@Url.Content("~/lib/jquery/dist/jquery.min.js")"></script>
+    <script src="@Url.Content("~/static/kj/wangEditor.min.js")"></script>
+    <script src="@Url.Content("~/static/kj/layer/layer.js")"></script>
+    <script src="@Url.Content("~/static/siia.js")"></script>
+    <script src="@Url.Content("~/static/validate.js")"></script>
+    <script src="@Url.Content("~/moment/moment.js")"></script>
+    @RenderSection("Scripts", required: false)
+
+    <script>
+        var _nodeName = '@ViewBag.NodeName';
+        $(function () {
+            var _title = $(".c-title");
+            if (_title.length > 0) {
+                _title.eq(0).html(_nodeName);
+            }
+        });
+    </script>
+</body>
+</html>

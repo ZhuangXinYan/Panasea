@@ -1,0 +1,149 @@
+﻿@{
+    Layout = "_layout";
+}
+
+<div style="margin-top: -1em;" title="防止margin向下击穿"><br></div>
+<div class="vue-box" style="display: none;" :style="'display: block;'">
+    <div class="c-panel">
+        <!-- 参数栏 -->
+        <div class="c-title"></div>
+
+       @*  <el-form size="mini" :inline="true" @@submit.native.prevent>
+
+            <el-form-item label="菜单模块：">
+                <el-select v-model="search.parentId" placeholder="请选择" clearable filterable>
+                    <el-option v-for="item in MenuList"
+                               :key="item.value"
+                               :label="item.text"
+                               :value="item.value">
+                    </el-option>
+                </el-select>
+            </el-form-item>
+
+        </el-form> *@
+
+
+        <el-col :span="12">
+            <el-button type="primary" icon="el-icon-plus" @@click="edit()" size="mini">添加</el-button>
+        </el-col>
+        <el-col :span="2" :offset="10">
+            <el-button type="primary" icon="el-icon-search" @@click="f5()" size="mini">查询</el-button>
+        </el-col>
+
+        <!-- 数据列表 -->
+        <div class="c-title">数据列表</div>
+
+        <el-table :data="tableData"
+                  style="width: 100%;margin-bottom: 20px;" stripe="true"
+                  row-key="Id"
+                  border
+                  :tree-props="{children: 'children', hasChildren: 'hasChildren'}">
+            <el-table-column prop="TreeText" align="center" label="菜单名称" width="200">
+            </el-table-column>            
+            <el-table-column prop="Url" align="center" label="菜单地址" width="200">
+            </el-table-column>            
+            <el-table-column prop="Icon" align="center" label="图标">
+                <template slot-scope="s">
+                    <span :class="s.row.Icon"></span>
+                </template>
+            </el-table-column>
+            <el-table-column prop="OrderId" align="center" label="排序字段">
+            </el-table-column>
+            <el-table-column label="状态" width="100" align="center">
+                <template slot-scope="s">
+                    <el-tag type="primary" v-if="s.row.Enabled" effect="plain" size="mini">使用中</el-tag>
+                    <el-tag type="danger" v-else effect="plain" size="mini">已禁用</el-tag>
+                </template>
+            </el-table-column>
+            <el-table-column label="状态开关" width="100" align="center">
+                <template slot-scope="s">
+                    <el-switch v-model="s.row.Enabled" :active-value="true" :inactive-value="false" @@change="Disabled(s.row)"
+                               inactive-color="#F56C6C"></el-switch>
+                </template>
+            </el-table-column>
+            <el-table-column label="操作" align="center">
+                <template slot-scope="s">
+                    <el-button class="c-btn" type="primary" icon="el-icon-edit" @@click="edit(s.row)">编辑</el-button>
+                </template>
+            </el-table-column>
+        </el-table>
+    </div>
+
+</div>
+
+@section Scripts{
+
+    <script>
+        var app = new Vue({
+            el: '.vue-box',
+            data: {
+                search: {},
+                tableData: [],
+                MenuList: [],
+                EditModel: {}
+            },
+            methods: {
+                // 刷新
+                f5: function () {
+                    sa.ajax('/SaConfig/Menu/QueryMenusTreeViews', { parentId: this.search.parentId }, function (res) {
+                        this.tableData = res;
+                        console.log(res);
+                    }.bind(this));
+                },
+                edit: function (row) {
+                    var self = this;
+                    self.EditModel = {};
+                    var title = "添加菜单";
+                    if (row != undefined) {
+                        this.EditModel = row;
+                        title = "编辑菜单";
+                    }
+                    sa.showIframe(title, '/SaConfig/Menu/Edit/', '450px', '540px');
+                },
+                GetRootMenu: function () {
+                    var self = this;
+                    sa.ajax("/SaConfig/Menu/GetRootMenu", {}, function (res) {
+                        self.MenuList = res;
+                    }, { type: "get" });
+                },
+                disableTree: function (row) {
+                    var self = this;
+                    sa.ajax('/SaConfig/Menu/Disable?NodeId=' + row.NodeId,
+                        function (res) {
+                            sa.alert(res.Message,
+                                res.Status,
+                                function () {
+                                    self.f5();
+                                });
+                        }.bind(this));
+                },
+                enableTree: function (row) {
+                    var self = this;
+                    sa.ajax('/SaConfig/Menu/Enable?NodeId=' + row.NodeId,
+                        function (res) {
+                            sa.alert(res.Message,
+                                res.Status,
+                                function () {
+                                    self.f5();
+                                });
+                        }.bind(this));
+                },
+                Disabled: function (row) {
+                    var self = this;
+                    sa.ajax('/SaConfig/Menu/UpdateEnable', { id: row.Id, enable: row.Enabled }, function (res) {
+                        sa.alert(res.Message, res.Status, function () {
+                            self.f5();
+                        });
+                    });
+                }
+            },
+            created: function () {
+                this.f5();
+                this.GetRootMenu();
+            }
+        })
+
+    </script>
+
+}
+

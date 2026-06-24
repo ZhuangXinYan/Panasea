@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="3.1.22" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="3.1.22" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Log4Net.AspNetCore" Version="3.1.5" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="6.3.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="6.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Siia.AutofacIoc\Siia.AutofacIoc.csproj" />
+    <ProjectReference Include="..\Siia.Common\Siia.Common.csproj" />
+    <ProjectReference Include="..\Siia.DataCore\Siia.DataCore.csproj" />
+    <ProjectReference Include="..\Siia.IRepository\Siia.IRepository.csproj" />
+    <ProjectReference Include="..\Siia.IServices\Siia.IService.csproj" />
+    <ProjectReference Include="..\Siia.Model\Siia.Model.csproj" />
+    <ProjectReference Include="..\Siia.QuartzJob\Siia.QuartzJob.csproj" />
+    <ProjectReference Include="..\Siia.RedisCache\Siia.RedisCache.csproj" />
+    <ProjectReference Include="..\Siia.Repository\Siia.Repository.csproj" />
+    <ProjectReference Include="..\Siia.Service\Siia.Service.csproj" />
+    <ProjectReference Include="..\Siia.ThirdPartyService\Siia.ThirdPartyService.csproj" />
+  </ItemGroup>
+
+
+</Project>

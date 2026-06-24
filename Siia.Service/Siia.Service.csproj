@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="12.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Siia.AutofacIoc\Siia.AutofacIoc.csproj" />
+    <ProjectReference Include="..\Siia.Common\Siia.Common.csproj" />
+    <ProjectReference Include="..\Siia.DataCore\Siia.DataCore.csproj" />
+    <ProjectReference Include="..\Siia.IRepository\Siia.IRepository.csproj" />
+    <ProjectReference Include="..\Siia.IServices\Siia.IService.csproj" />
+    <ProjectReference Include="..\Siia.Model\Siia.Model.csproj" />
+    <ProjectReference Include="..\Siia.RedisCache\Siia.RedisCache.csproj" />
+    <ProjectReference Include="..\Siia.Repository\Siia.Repository.csproj" />
+    <ProjectReference Include="..\Siia.ThirdPartyService\Siia.ThirdPartyService.csproj" />
+  </ItemGroup>
+
+</Project>

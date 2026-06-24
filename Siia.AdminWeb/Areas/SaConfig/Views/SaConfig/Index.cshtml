@@ -1,0 +1,277 @@
+﻿
+@{
+    Layout = "_layout";
+}
+
+@section style{
+    <style>
+        .c-panel .el-form .el-input {
+            width: 85%;
+        }
+
+        .c-panel .el-form textarea {
+            width: 85%;
+        }
+    </style>
+}
+
+<div style="margin-top: -1em;" title="防止margin向下击穿"><br></div>
+<div class="vue-box" style="display: none;" :style="'display: block;'">
+    <div class="c-panel">
+        <!-- 参数栏 -->
+        <div class="c-title"></div>
+        <el-form size="mini" :inline="true" @@submit.native.prevent>
+            <el-form-item label="键名称：">
+                <el-input v-model.trim="search.KeyName" placeholder="键名称" clearable></el-input>
+            </el-form-item>
+        </el-form>
+
+        <el-row>
+            <el-col :span="12">
+                <el-button-group>
+                    <el-button type="primary" icon="el-icon-plus" @@click="edit()" size="mini">添加</el-button>
+                </el-button-group>
+            </el-col>
+            <el-col :span="1" offset="11">
+                <el-button type="primary" icon="el-icon-search" class="el-buttom-search" @@click="search.pageNo = 1; f5()" size="mini">查询</el-button>
+            </el-col>
+        </el-row>
+
+        <!-- 数据列表 -->
+        <div class="c-title">数据列表</div>
+        <el-table :data="data.Data" size="medium" :default-sort="{prop: search.prop, order:search.order}"
+                  stripe="true" @@sort-change="sortcchange" max-height="700px;" border="true">
+            <el-table-column label="键名称" prop="KeyName" align="center"></el-table-column>
+            <el-table-column label="键名称" prop="KeyType" align="center">
+                <template slot-scope="s">
+                    <span v-for="item in ConfigTypeSelectOptions">
+                        <el-tag v-show="s.row.KeyType == item.value" effect="Dark" size="mini">{{item.text}}</el-tag>
+                    </span>
+                </template>
+            </el-table-column>
+            <el-table-column label="值信息" prop="Value" align="center">
+                 <template slot-scope="s">
+                    <span v-if="s.row.KeyType == 0 || s.row.KeyType ==  1">{{s.row.Value}}</span>
+                    <span v-else-if="s.row.KeyType ==  3" >
+                        <el-button class="c-btn" type="primary" icon="el-icon-view" @@click="openRichText(s.row.Value)">预览</el-button>
+                    </span>
+                    <span v-else-if="s.row.KeyType ==  2">
+                        <el-image v-if="s.row.Value" fit="contain" style="max-width:100%;max-height:80px;" :src="s.row.Value" :preview-src-list="[s.row.Value]"></el-image>
+                    </span>
+                    <span v-else-if="s.row.KeyType ==  4">
+                        <el-button class="c-btn" type="primary" icon="el-icon-video-play" @@click="open(s.row.Value)">播放视频</el-button>
+                    </span>
+                </template>
+            </el-table-column>
+            <el-table-column label="描述" prop="Description" align="center"></el-table-column>
+            <el-table-column label="创建时间" prop="CreateTime" sortable align="center"></el-table-column>
+            <el-table-column label="操作" align="center">
+                <template slot-scope="s">
+                    <el-button class="c-btn" type="primary" icon="el-icon-edit" @@click="edit(s.row)">编辑</el-button>
+                    <el-button class="c-btn" type="warning" icon="el-icon-delete" @@click="del(s.row)">删除</el-button>
+                </template>
+            </el-table-column>
+        </el-table>
+        <!-- 分页 -->
+        <div class="page-box">
+            <el-pagination background layout="total, prev, pager, next, sizes, jumper" :current-page.sync="search.pageNo"
+                           :page-size.sync="search.pageSize" :total="data.TotalCount" :page-sizes="[1, 10, 20, 30, 40, 50, 100]"
+                           @@current-change="f5()" @@size-change="f5()">
+            </el-pagination>
+        </div>
+    </div>
+    <el-dialog :title="title" :visible.sync="dialogVisible" width="30%" :before-close="handleClose">
+        <div class="c-panel">
+            <!-- 参数栏 -->
+            <el-form size="mini" :model="model" label-width="100px" status-icon :rules="rules" ref="model">
+                <el-form-item label="参数名称：" prop="KeyName">
+                    <el-input v-model.trim="model.KeyName" maxlength="40" show-word-limit></el-input>
+                </el-form-item>
+                <el-form-item label="参数值：" prop="Value">
+                    <el-input v-model.trim="model.Value" maxlength="50" show-word-limit></el-input>
+                </el-form-item>
+                <el-form-item label="描述：">
+                    <el-input type="textarea" v-model.trim="model.Description" maxlength="200" :rows="5"></el-input>
+                </el-form-item>
+            </el-form>
+        </div>
+        <span slot="footer" class="dialog-footer">
+            <el-button @@click="dialogVisible = false" size="small">取 消</el-button>
+            <el-button type="primary" @@click="add()" size="small">确 定</el-button>
+        </span>
+    </el-dialog>
+    <el-dialog title="预览"
+               :visible.sync="centerDialogVisible"
+               width="35%"
+               center>
+        <div v-html="RichText"></div>
+        <span slot="footer" class="dialog-footer">
+            <el-button @@click="centerDialogVisible = false;RichText='';">关 闭</el-button>
+        </span>
+    </el-dialog>
+</div>
+
+
+
+@section Scripts{
+
+    <script>
+        var app = new Vue({
+            el: '.vue-box',
+            data: {
+                dateInfo: [],
+                search: {		// 查询参数
+                    KeyName: '',
+                    pageNo: 1,
+                    pageSize: 10,
+                    prop: 'Id',
+                    order: 'descending'
+                },
+                title: "编辑参数信息",
+                dialogVisible: false,
+                model: {
+                },
+                data: {},
+                rules: {
+                    KeyName:
+                        [
+                            { required: true, message: '请输入参数名称', trigger: 'blur' },
+                            { min: 5, max: 40, message: '长度在 5 到 20 个字符', trigger: 'blur' }
+                        ],
+                    Value:
+                        [
+                            { required: true, message: '请填写参数值', trigger: 'blur' }
+                        ]
+                },
+                EditModel: {},
+                ConfigTypeSelectOptions:[],
+                RichText:'',
+                centerDialogVisible:false
+            },
+            methods: {
+                // 刷新
+                f5: function () {
+
+                    if (this.dateInfo.length > 0) {
+                        this.search.StartDate = this.dateInfo[0];
+                        this.search.EndDate = this.dateInfo[1];
+                    }
+
+                    sa.ajax('/SaConfig/SaConfig/GetViewListData', this.search, function (res) {
+                        this.data = res;	// 数据
+                    }.bind(this));
+                },
+                del: function (data) {
+                    var self = this;
+                    sa.confirm('是否删除数据，此操作不可撤销', function () {
+                        sa.ajax('/SaConfig/SaConfig/DeleteById/' + data.Id, function (res) {
+                            sa.alert(res.Message, res.Status, function () {
+                                self.f5();
+                            });
+                        }.bind(this));
+                    }.bind(this));
+                },
+                openDialog: function (row) {
+                    this.title = "添加参数信息";
+                    this.model = {};
+                    if (row != null) {
+                        this.title = "编辑参数信息";                       
+                        this.GetModel(row.Id);
+                    }
+                    this.dialogVisible = true;
+                },
+                 GetModel: function (id) {
+                    var self = this;
+                     sa.ajax('/SaConfig/SaConfig/GeSAConfig/'+id ,{}, function (res) {
+                        console.log(res);
+                        if (res != null) {
+                            self.model =res;
+                        }// 数据
+                    }.bind(this),{ type: "get" });
+                },
+                sortcchange: function (column) {
+                    this.search.prop = column.prop;
+                    this.search.order = column.order;
+                    this.f5();
+                },
+                handleClose: function () {
+                    debugger;
+                    this.dialogVisible = false;
+                    this.f5();
+                },
+                edit: function (row) {
+                    var self = this;
+                    self.EditModel = { Value: null };
+                    var title = "添加参数信息";
+                    if (row != undefined) {
+                        this.EditModel = row;
+                        title = "编辑参数信息";
+                    }
+                    sa.showIframe(title, '/SaConfig/SaConfig/Edit/', '100%', '100%');
+                },
+                add: function () {
+                    var self = this;
+                    this.$refs['model'].validate((flgs) => {
+
+                        if (!flgs) {
+                            return false;
+                        }
+
+                        sa.ajax('/SaConfig/SaConfig/EditConfig', { view: this.model }, function (res) {
+
+                            if (res.Status) {
+                                sa.alert(res.Message, res.Status, function () {
+                                    self.dialogVisible = false;
+                                    self.f5();
+                                });
+                            }
+                            else {
+                                sa.alert(res.Message, res.Status, function () {
+
+                                });
+                            }
+
+
+                        }.bind(this));
+                    });
+                },
+                ResetCache: function () {
+                    sa.ajax('/SaConfig/SaConfig/ReSetCache', {}, function (res) {
+                        sa.alert(res.Message, res.Status, function () {
+                            self.f5();
+                        });
+                    }, { type: "get" });
+                } ,
+                //产品类别选项
+                GetConfigTypeSelectOptions: function () {
+                    var self = this;
+                    sa.ajax("/SaConfig/SaConfig/GetConfigTypeSelectOptions", {}, function (res) {
+                        self.ConfigTypeSelectOptions = res;
+                            }, { type: "get" });
+                },
+                open: function (src) {
+                    this.$alert('<video src="' + src + '" class="avatar" controls autoplay style="width: 100%;"></video>', '视频播放', {
+                        dangerouslyUseHTMLString: true,
+                        closeOnClickModal: true,
+                        showCancelButton: false,
+                        showConfirmButton: false,
+                        showClose: true
+                    }).then(() => {
+                        
+                    }).catch(action => {
+                        
+                    })
+                }, 
+                openRichText: function (src) {
+                    this.centerDialogVisible = true;
+                    this.RichText = src;
+                }
+            },
+            created: function () {
+                this.f5();
+                this.GetConfigTypeSelectOptions();
+            }
+        })
+    </script>
+}
+

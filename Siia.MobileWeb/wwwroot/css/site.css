@@ -1,0 +1,82 @@
+﻿
+
+/* ===================== 整体面板 ===================== */
+/* vue盒子 */
+.vue-box {
+    padding-bottom: 20px;
+    font-size: 12px;
+}
+
+/* 内容-面板 */
+.c-panel {
+    margin: 0.5em 0.5em;
+    padding: 0.5em 0.5em;
+    background-color: #fff;
+    color: #333;
+}
+
+.c-title {
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 2em;
+    margin-bottom: 3px;
+}
+
+    .c-title span {
+        font-weight: 400;
+        font-size: 0.85em;
+        padding-left: 1em;
+        color: #888;
+    }
+
+/* ===================== 表单相关 ===================== */
+.c-panel .el-form {
+    padding-top: 10px;
+    padding-bottom: 5px;
+}
+
+.c-panel .el-form-item {
+    min-width: 178px;
+}
+
+.c-panel .el-form-item__label {
+    width: 100px;
+}
+
+.c-panel .el-form .el-input {
+}
+
+.c-remark {
+    color: #888;
+    margin-left: 0.5em;
+    font-size: 0.9em;
+}
+
+/* 标签 */
+.c-panel .c-tag {
+    padding: 0px 15px;
+    height: 22px;
+    line-height: 22px;
+    border-radius: 0px;
+    border: 0px;
+}
+/* 复选框 */
+.c-panel .el-checkbox, .c-panel .el-radio {
+    margin-right: 20px;
+}
+/* 禁用input的样式 */
+.c-panel .el-input.is-disabled .el-input__inner {
+    color: #999;
+}
+
+/* 表格的表头颜色深一点 */
+.c-panel .el-table__header tr th {
+    background-color: #F5F5F5;
+}
+
+/* 调整圆角大小: 输入框、文本域、按钮、 */
+.c-panel .el-input__inner,
+.c-panel .el-textarea__inner,
+.c-panel .el-button {
+    border-radius: 2px !important;
+}

@@ -1,0 +1,34 @@
+﻿using Siia.DataCore.DataModel;
+using Siia.IRepository.Infrastructure;
+using Siia.ModelViews.SearchView;
+using Siia.ModelViews.Views;
+using Siia.Model.Infrastructure;
+using Siia.Model.Logs;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Siia.IRepository
+{
+    public interface I{0}Repository : IBaseRepository<{0}, int>
+    {
+        #region 分页
+
+        /// <summary>
+        /// 分页查询
+        /// </summary>
+        /// <param name="search"></param>
+        /// <returns></returns>
+        Task<IPagedList<{0}>> GetPageListAsync({1} search);
+
+        /// <summary>
+        /// 分页查询，需组织SQL
+        /// </summary>
+        /// <param name="search"></param>
+        /// <returns></returns>
+        Task<IPagedList<{0}View>> GetPageViewListAsync({1} search);
+        
+        #endregion
+    }
+}

@@ -1,0 +1,63 @@
+﻿using Siia.DataCore.DataModel;
+using Siia.IRepository;
+using Siia.Model.Infrastructure;
+using Siia.Model.Logs;
+using Siia.Repository.Infrastructure;
+using Siia.ModelViews.SearchView;
+using Siia.ModelViews.Views;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace Siia.Repository
+{
+    public class {0}Repository : BaseRepository<{0}, int>, I{0}Repository
+    {
+        public {0}Repository()
+        {
+        }
+
+        #region 分页查询
+
+        /// <summary>
+        /// 单表分页查询
+        /// </summary>
+        /// <param name="search"></param>
+        /// <returns></returns>
+        public async Task<IPagedList<{0}>> GetPageListAsync({1} search)
+        {
+            if (search == null)
+            {
+                throw new Exception("查询参数错误");
+            }
+
+            #region 条件
+            var whereSql = "";
+
+           
+            #endregion
+
+            return await base.GetPageListAsync(search, whereSql);
+        }
+
+        /// <summary>
+        /// 分页查询,需组织SQL
+        /// </summary>
+        /// <param name="search"></param>
+        /// <returns></returns>
+        public async Task<IPagedList<{0}View>> GetPageViewListAsync({1} search)
+        {
+            if (search == null)
+            {
+                throw new Exception("查询参数错误");
+            }
+            string sql = $" select { string.Join(",", base.ColumnNameDic.Select(p => $" {p.Value} as {p.Key} ")) } from {this.TableName} ";
+
+            return await base.GetPageListViewAsync<{0}View>(search, sql);
+        }
+
+        #endregion
+    }
+}

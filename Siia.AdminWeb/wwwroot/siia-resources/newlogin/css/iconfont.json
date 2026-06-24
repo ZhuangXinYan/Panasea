@@ -1,0 +1,37 @@
+{
+  "id": "",
+  "name": "",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "50590",
+      "name": "ie",
+      "font_class": "42",
+      "unicode": "f0077",
+      "unicode_decimal": 983159
+    },
+    {
+      "icon_id": "1948978",
+      "name": "浏览器-360极速",
+      "font_class": "liulanqi-jisu",
+      "unicode": "e940",
+      "unicode_decimal": 59712
+    },
+    {
+      "icon_id": "7807234",
+      "name": "火狐浏览器",
+      "font_class": "huohuliulanqi",
+      "unicode": "e66b",
+      "unicode_decimal": 58987
+    },
+    {
+      "icon_id": "14330733",
+      "name": "谷歌",
+      "font_class": "guge",
+      "unicode": "e604",
+      "unicode_decimal": 58884
+    }
+  ]
+}

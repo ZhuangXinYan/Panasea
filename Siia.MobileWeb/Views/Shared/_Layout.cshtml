@@ -1,0 +1,24 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" type="image/x-icon" class="wxwork-icon">
+    <title>@ViewData["Title"] - 博来希亚</title>
+    <link href="~/css/site.css" rel="stylesheet" />
+    <link href="~/element-ui/index.css" rel="stylesheet" />
+    @RenderSection("style", required: false)
+
+</head>
+<body>
+
+    @RenderBody()
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/vue/vue.min.js"></script>
+    <script src="~/element-ui/index.js"></script>
+    <script src="~/js/Utility.js?v=1"></script>
+    
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

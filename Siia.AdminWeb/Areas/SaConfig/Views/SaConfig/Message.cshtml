@@ -1,0 +1,135 @@
+﻿
+@{
+    ViewData["Title"] = "消息内容配置";
+    Layout = "_layout";
+}
+
+
+<div style="margin-top: -1em;" title="防止margin向下击穿"><br></div>
+<div class="vue-box" style="display: none;" :style="'display: block;'">
+    <div class="c-panel">
+        <!-- 参数栏 -->
+        <div class="c-title">消息内容配置</div>
+        <el-form size="mini" :inline="true" @@submit.native.prevent>
+            <el-form-item label="消息内容：">
+                <el-input v-model.trim="search.Content" placeholder="消息内容"></el-input>
+            </el-form-item>
+            <el-form-item label="消息类型：">
+                <el-select v-model="search.MessageType" placeholder="请选择消息类型" clearable filterable>
+                    <el-option v-for="item in MessageTypeEnum"
+                               :key="item.value"
+                               :label="item.text"
+                               :value="item.value">
+                    </el-option>
+                </el-select>
+            </el-form-item>
+        </el-form>
+
+        <el-row>
+            <el-col :span="12">
+                <el-button-group>
+                    <el-button type="primary" icon="el-icon-plus" @@click="add()" size="mini">添加</el-button>
+                </el-button-group>
+            </el-col>
+            <el-col :span="1" offset="11">
+                <el-button type="primary" icon="el-icon-search" @@click="search.pageNo = 1; f5()" size="mini">查询</el-button>
+            </el-col>
+        </el-row>
+
+        <!-- 数据列表 -->
+        <div class="c-title">数据列表</div>
+        <el-table :data="data.Data" size="medium" :default-sort="{prop: search.prop, order:search.order}"
+                  stripe="true" @@sort-change="sortcchange" max-height="700px;" border="true">
+
+            <el-table-column label="Id" prop="Id" width="80" sortable align="center"></el-table-column>
+            <el-table-column label="内容" prop="ContentInfo" align="center" width="800"></el-table-column>
+            <el-table-column label="类型" prop="MessageType" align="center">
+                <template slot-scope="s">
+                    <div v-for="item in MessageTypeEnum" v-show="s.row.MessageType==item.value">{{item.text}}</div>
+                </template>
+            </el-table-column>
+            <el-table-column label="备注" prop="Remarks" align="center" width="100"></el-table-column>
+            <el-table-column label="创建时间" prop="CreateTime" align="center" sortable></el-table-column>
+            <el-table-column label="操作" width="200" align="center">
+                <template slot-scope="s">
+                    <el-button class="c-btn" type="primary" icon="el-icon-edit" @@click="add(s.row.MessageType)">编辑</el-button>
+                </template>
+            </el-table-column>
+
+        </el-table>
+        <!-- 分页 -->
+        <div class="page-box">
+            <el-pagination background layout="total, prev, pager, next, sizes, jumper" :current-page.sync="search.pageNo"
+                           :page-size.sync="search.pageSize" :total="data.TotalCount" :page-sizes="[1, 10, 20, 30, 40, 50, 100]"
+                           @@current-change="f5()" @@size-change="f5()">
+            </el-pagination>
+        </div>
+    </div>
+
+</div>
+
+
+
+@section Scripts{
+
+    <script>
+        var app = new Vue({
+            el: '.vue-box',
+            data: {
+                search: {		// 查询参数
+                    Content: '',
+                    pageNo: 1,
+                    pageSize: 10,
+                    prop: 'Id',
+                    order: 'descending'
+                },
+                data: {},
+                MessageTypeEnum: [],
+                MessageType: 0
+            },
+            methods: {
+                // 刷新
+                f5: function () {
+
+                    sa.ajax('/SaConfig/SaConfig/GetMessageConfig', this.search, function (res) {
+                        this.data = res;	// 数据
+                    }.bind(this));
+                },
+
+                sortcchange: function (column) {
+                    this.search.prop = column.prop;
+                    this.search.order = column.order;
+                    this.f5();
+                },
+
+                add: function (MessageType) {
+                    var id = 0;
+                    var title = "添加短信内容";
+                    if (MessageType != undefined) {
+                        id = MessageType;
+                        title = "编辑短信内容";
+                    }
+                    this.MessageType = MessageType;
+                    sa.showIframe(title, '/SaConfig/SaConfig/MessageEdit/' + id, '500px', '640px');
+                },
+                GetMessageTypeEnum: function () {
+                    var self = this;
+                    sa.ajax('/SaConfig/SaConfig/GetMessageType', {}, function (res) {
+                        self.MessageTypeEnum = res;
+                    }, { type: "get" });
+                }
+            },
+            created: function () {
+                this.f5();
+                this.GetMessageTypeEnum();
+                this.$notify.info({
+                    title: '消息',
+                    message: '本页面展示系统的消息内容配置'
+                });
+            }
+        })
+
+    </script>
+
+}
+

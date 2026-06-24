@@ -1,0 +1,111 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <RazorCompileOnPublish>false</RazorCompileOnPublish>
+    <GenerateDocumentationFile>False</GenerateDocumentationFile>
+    <RunAnalyzersDuringLiveAnalysis>True</RunAnalyzersDuringLiveAnalysis>
+    <RunAnalyzersDuringBuild>True</RunAnalyzersDuringBuild>
+    <EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
+    <EnableNETAnalyzers>True</EnableNETAnalyzers>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <Optimize>False</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="wwwroot\lib\layer\mobile\layer.js" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="wwwroot\lib\layer\mobile\layer.js" />
+    <_ContentIncludedByDefault Remove="wwwroot\lib\layer\mobile\need\layer.css" />
+    <_ContentIncludedByDefault Remove="wwwroot\lib\layer\theme\default\icon-ext.png" />
+    <_ContentIncludedByDefault Remove="wwwroot\lib\layer\theme\default\icon.png" />
+    <_ContentIncludedByDefault Remove="wwwroot\lib\layer\theme\default\layer.css" />
+    <_ContentIncludedByDefault Remove="wwwroot\lib\layer\theme\default\loading-0.gif" />
+    <_ContentIncludedByDefault Remove="wwwroot\lib\layer\theme\default\loading-1.gif" />
+    <_ContentIncludedByDefault Remove="wwwroot\lib\layer\theme\default\loading-2.gif" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="wwwroot\traceh5\.idea\encodings.xml" />
+    <Content Include="wwwroot\traceh5\.idea\misc.xml" />
+    <Content Include="wwwroot\traceh5\.idea\modules.xml" />
+    <Content Include="wwwroot\traceh5\.idea\workspace.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="7.1.0" />
+    <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.0" />
+    <PackageReference Include="log4net" Version="2.0.12" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="3.1.18" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="3.1.2" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Log4Net.AspNetCore" Version="3.1.5" />
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.21.0" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="3.1.5" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <PackageReference Include="PdfiumViewer.Core" Version="1.0.4" />
+    <PackageReference Include="PdfiumViewer.Native.x86.v8-xfa" Version="2018.4.8.256" />
+    <PackageReference Include="PdfiumViewer.Native.x86_64.v8-xfa" Version="2018.4.8.256" />
+    <PackageReference Include="Quartz" Version="3.3.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Siia.AutofacIoc\Siia.AutofacIoc.csproj" />
+    <ProjectReference Include="..\Siia.AutoMapper\Siia.AutoMapper.csproj" />
+    <ProjectReference Include="..\Siia.Common\Siia.Common.csproj" />
+    <ProjectReference Include="..\Siia.DataCore\Siia.DataCore.csproj" />
+    <ProjectReference Include="..\Siia.IRepository\Siia.IRepository.csproj" />
+    <ProjectReference Include="..\Siia.IServices\Siia.IService.csproj" />
+    <ProjectReference Include="..\Siia.Model\Siia.Model.csproj" />
+    <ProjectReference Include="..\Siia.Repository\Siia.Repository.csproj" />
+    <ProjectReference Include="..\Siia.Service\Siia.Service.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Areas\SaConfig\Views\SaConfig\Index.cshtml" />
+    <None Include="wwwroot\lib\layer\mobile\layer.js" />
+    <None Include="wwwroot\siia-resources\index\admin-util.js" />
+    <None Include="wwwroot\siia-resources\index\index.js" />
+    <None Include="wwwroot\siia-resources\login\app.js" />
+    <None Include="wwwroot\siia-resources\login\particles.min.js" />
+    <None Include="wwwroot\siia-resources\menu-list.js" />
+    <None Include="wwwroot\siia-resources\siia-code.js" />
+    <None Include="wwwroot\static\kj\echarts-en.min.js" />
+    <None Include="wwwroot\static\kj\element-ui\index.js" />
+    <None Include="wwwroot\static\kj\jquery.min.js" />
+    <None Include="wwwroot\static\kj\layer\layer.js" />
+    <None Include="wwwroot\static\kj\layer\mobile\layer.js" />
+    <None Include="wwwroot\static\kj\marked.min.js" />
+    <None Include="wwwroot\static\kj\vue.min.js" />
+    <None Include="wwwroot\static\kj\wangEditor.up.js" />
+    <None Include="wwwroot\static\siia.js" />
+    <None Include="wwwroot\traceh5\.idea\hangtianchenguang.iml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="appsettings.Development.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Update="appsettings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Update="wwwroot\lib\layer\layer.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Areas\Channel\Data\" />
+    <Folder Include="Areas\Channel\Models\" />
+    <Folder Include="Areas\Channel\Views\" />
+  </ItemGroup>
+
+  <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JsonSchema="" /></VisualStudio></ProjectExtensions>
+
+
+
+</Project>

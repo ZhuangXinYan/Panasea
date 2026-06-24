@@ -1,0 +1,83 @@
+﻿
+@{
+    ViewData["Title"] = "编辑";
+    Layout = "_layout";
+}
+
+@section style{
+    <style>
+        .c-panel .el-form .el-input {
+            width: 300px;
+        }
+
+        .c-panel .el-form .el-select {
+            width: 300px;
+        }
+    </style>
+}
+
+<div style="margin-top: -1em;"><br></div>
+<div class="vue-box" style="display: none;" :style="'display: block;'">
+    <div class="c-panel">
+        <!-- 参数栏 -->
+        <el-form size="mini" :model="model" label-width="100px" status-icon :rules="rules" ref="model">
+            <el-form-item label="角色名称：" prop="RoleName">
+                <el-input v-model.trim="model.RoleName" maxlength="50" show-word-limit clearable></el-input>
+            </el-form-item>
+
+            <el-form-item label="&emsp;">
+                <el-button type="primary" icon="el-icon-check" @@click="ok()">确定</el-button>
+            </el-form-item>
+
+        </el-form>
+    </div>
+</div>
+
+@section Scripts{
+    <script type="text/javascript">
+        new Vue({
+            el: '.vue-box',
+            data: {
+                model: {
+                },
+                rules: {
+                    RoleName:
+                        [
+                            { required: true, message: '请输入角色名称', trigger: 'blur' },
+                            { min: 2, max: 20, message: '长度在 2 到 50 个字符', trigger: 'blur' }
+                        ]
+                }
+            },
+            methods: {
+                GetModel: function () {
+                    var self = this;                    
+                    sa.ajax('/SaConfig/AccountsRoles/GetRole/@ViewBag.Id',{}, function (res) {
+                        console.log(res);
+                        if (res != null) {
+                            self.model =res;
+                        }// 数据
+                    }.bind(this),{ type: "get" });
+                },
+                ok: function () {
+                    this.$refs['model'].validate((flgs) => {
+
+                        if (!flgs) {
+                            return false;
+                        }
+                        sa.ajax('/SaConfig/AccountsRoles/EditRole', { view: this.model }, function (res) {
+                            sa.alert(res.Message, res.Status, function () {
+                                parent.app.f5();
+                                sa.closeCurrIframe();
+                            });
+                        }.bind(this));
+                    });
+                }
+            },
+            created: function () {
+                this.GetModel();
+            }
+        })
+
+    </script>
+}
+

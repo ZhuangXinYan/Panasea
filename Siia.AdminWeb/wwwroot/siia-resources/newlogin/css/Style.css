@@ -1,0 +1,242 @@
+﻿body, div, address, blockquote, iframe, ul, ol, dl, dt, dd, li, dl, h1, h2, h3, h4, h5, h6, p, pre, table, caption, th, td, form, legend, fieldset, input, button, select, textarea, p {
+    margin: 0;
+    padding: 0;
+    font-weight: normal;
+    font-style: normal;
+    font-size: 100%;
+    font-family: inherit;
+    word-break: break-all;
+}
+
+body {
+    height: 100%;
+    font-size: 12px;
+    font-family: "Microsoft Yahei","微软雅黑", Arial,"宋体","sans-serif";
+    background: #fff;
+    overflow-x: hidden;
+}
+
+html {
+    height: 100%;
+    -webkit-text-size-adjust: none;
+}
+
+ol, ul, li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+img {
+    border: 0;
+}
+
+input {
+    border: none;
+}
+
+i {
+    font-style: normal;
+}
+
+.mt5 {
+    margin-top: 10px;
+}
+
+/* ============常用============ */
+
+.clear {
+    clear: both;
+}
+
+.block {
+    display: block;
+}
+
+.none {
+    display: none;
+}
+
+.fl {
+    float: left;
+}
+
+.fr {
+    float: right;
+}
+
+.pc_overflow {
+    overflow: auto;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0;
+}
+
+/*上面为CSS初始内容*/
+/*start 页面css*/
+/*flex布局*/
+@font-face {
+    font-family: 'ruantang';
+    src: url("../css/ruantang.ttf");
+}
+
+.flex-column {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.flex-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.flex-item {
+    width: 100%;
+    text-align: center;
+    line-height: 100px;
+}
+
+body {
+    background-image: url("../img/bgimg.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: right top;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.content {
+    margin-top: -10%;
+}
+
+.title {
+    text-align: center;
+    font-size: 42px;
+    margin-bottom: 20px;
+    color: #78b0ad;
+    font-weight: lighter;
+    font-family: 'ruantang';
+}
+
+.logo {
+    display: block;
+    width: 220px;
+    margin-bottom: 10px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+#divform {
+    width: 500px;
+    height: auto;
+}
+
+ input {
+        width: 500px;
+        height: 50px;
+        border-radius: 10px;
+        background-color: rgba(197,197,197,.4);
+        border: 1px solid #fff;
+        margin-bottom: 10px;
+        font-size: 22px;
+        padding-left: 20px;
+        box-sizing: border-box;
+        outline: none;
+ }
+.input2 {
+ 
+    height: 50px;
+    border-radius: 10px;
+    background-color: transparent;
+    border: none;
+    margin-bottom: 0px;
+    font-size: 22px;
+    padding-left: 20px;
+    box-sizing: border-box;
+    outline: none;
+}
+.login {
+    width: 500px;
+    height: 50px;
+    background-color: #78b0ad;
+    padding: 0;
+    color: #fff;
+    border-radius: 34px;
+    margin-top: 17px;
+    border: none;
+    font-size: 22px;
+    text-align:center;
+    line-height:50px;
+}
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    height: 68px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255,255,255,.5);
+}
+
+    .footer span {
+        font-size: 12px;
+        color: #999;
+        margin: 0 5px;
+    }
+
+    .footer a span:hover {
+        color: #000;
+    }
+.codeImg {
+    display: flex;
+    align-items: center;
+}
+.codeBox {
+    display: flex;
+    width: 500px;
+    height: 50px;
+    border-radius: 10px;
+    background-color: rgba(197,197,197,.4);
+    border: 1px solid #fff;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    justify-content: center;
+    padding-right: 0.2rem;
+}
+.jzz {
+    width: 20px;
+    height: 20px;
+    position: relative;
+    font-size: 12px;
+    margin: 0 10px 0 0;
+    line-height: 40px;
+    display: inline-block;
+    overflow: hidden;
+ 
+}
+.divcheck {
+    margin-top:20px;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+
+}

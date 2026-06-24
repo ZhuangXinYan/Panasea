@@ -1,0 +1,131 @@
+﻿
+@{
+    ViewData["Title"] = "编辑仓库";
+    Layout = "_layout";
+}
+
+@section style{
+    <style>
+        .c-panel .el-form .el-input {
+            width: 325px;
+        }
+
+        .c-panel .el-form .el-textarea__inner {
+            width: 325px;
+        }
+    </style>
+}
+
+<div style="margin-top: -1em;"><br></div>
+<div class="vue-box" style="display: none;" :style="'display: block;'">
+    <div class="c-panel">
+        <!-- 参数栏 -->
+        <el-form size="mini" :model="model" label-width="80px" status-icon :rules="rules" ref="model">
+            <el-form-item label="类型：" prop="MessageType">
+                <el-select v-model="model.MessageType" placeholder="请选择" clearable filterable>
+                    <el-option v-for="item in MessageTypeEnum"
+                               :key="item.value"
+                               :label="item.text"
+                               :value="item.value">
+                    </el-option>
+                </el-select>
+            </el-form-item>
+
+            <el-form-item label="内容：" prop="ContentInfo">
+                <el-input type="textarea" v-model.trim="model.ContentInfo" maxlength="200" :rows="5"></el-input>
+            </el-form-item>
+
+            <el-form-item label="备注：">
+                <el-input type="textarea" v-model.trim="model.Remarks" maxlength="500" :rows="5"></el-input>
+            </el-form-item>
+
+            <el-form-item label="&emsp;">
+                <el-button type="primary" icon="el-icon-plus" @@click="ok()">确定</el-button>
+            </el-form-item>
+
+            <el-form-item label="参数说明：">
+                快递单号：{ExpressCode}
+                <br />
+                快递公司：{ExpressName}
+                <br />
+                手机号：{Phone}
+                <br />
+                过期时间：{ExpirationTime}
+                <br />
+                合计面值：{TotalMoney}
+            </el-form-item>
+        </el-form>
+    </div>
+</div>
+
+@section Scripts{
+    <script type="text/javascript">
+        new Vue({
+            el: '.vue-box',
+            data: {
+                model: {
+                },
+                isEdit: false,
+                MessageTypeEnum: [],
+                rules: {
+                    MessageType:
+                        [
+                            { required: true, message: '请选择类型', trigger: 'blur' },
+                        ],
+                    ContentInfo:
+                        [
+                            { required: true, message: '请输入内容', trigger: 'blur' },
+                            { min: 1, max: 200, message: '长度在 1 到 200 个字符', trigger: 'blur' }
+                        ]
+                }
+            },
+
+            methods: {
+                GetModel: function () {
+                    var self = this;
+                    sa.ajax('/SaConfig/SaConfig/GetByMessageType', { type: parent.app.MessageType }, function (res) {
+                        debugger;
+                        if (res != null) {
+                            self.model = res;
+                            self.isEdit = true;
+                        }
+                    }, { type: "get" });
+                },
+                ok: function () {
+                    this.$refs['model'].validate((flgs) => {
+
+                        if (!flgs) {
+                            return false;
+                        }
+                        console.log(this.model);
+                        sa.ajax('/SaConfig/SaConfig/EditMessage', { view: this.model }, function (res) {
+
+                            if (res.Status) {
+                                sa.alert(res.Message, res.Status, function () {
+                                    parent.app.f5();
+                                    sa.closeCurrIframe();
+                                });
+                            } else {
+                                sa.error(res.Message, res.Status, function () {
+                                    //sa.closeCurrIframe();
+                                });
+                            }
+                        }.bind(this));
+                    });
+                },
+                GetMessageTypeEnum: function () {
+                    var self = this;
+                    sa.ajax('/SaConfig/SaConfig/GetMessageType', {}, function (res) {
+                        self.MessageTypeEnum = res;
+                    }, { type: "get" });
+                }
+            },
+            created: function () {
+                this.GetModel();
+                this.GetMessageTypeEnum();
+            }
+        })
+
+    </script>
+}
+

@@ -1,0 +1,132 @@
+html,body {
+    padding: 0;
+    margin: 0;
+    background-color: #fff;
+}
+.flex-row,.flex-column {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.flex-column {
+    flex-direction: column;
+}
+.justify-text {
+    text-align: justify;
+    height: fit-content;
+}
+.justify-text:after {
+    content: '';
+    display: inline-block;
+    width: 100%; /* 使用伪元素扩展对齐的效果 */
+    height: 0;
+    line-height: 0;
+}
+.container {
+    background-color: #fff;
+    padding: 0.4rem 0.2rem;
+}
+.topTitle {
+    font-size: 0.36rem;
+    text-align: center;
+    margin-bottom: 0.45rem;
+    font-weight: bold;
+}
+.logoBox {
+    margin-bottom: 0.3rem;
+}
+.logoBox img {
+    width: 6.22rem;
+}
+.companyInformation {
+    margin-bottom: 0.35rem;
+}
+.text {
+    font-size: 0.24rem;
+    line-height: 1.5;
+    text-align: center;
+}
+img {
+    max-width: 100%;
+    display: block;
+}
+video {
+    max-width: 100%;
+    height: fit-content;
+    display: block;
+}
+.companyInformation .text {
+    margin-bottom: 0.15rem;
+}
+.tabBox {
+    padding: 0 0.8rem;
+    justify-content: space-between;
+    font-size: 0.4rem;
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+}
+.tabItem {
+    width: 1.96rem;
+    padding-bottom: 0.04rem;
+    text-align: center;
+}
+.tabItem.current {
+    background-image: url("../images/icon1.png");
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+}
+.infoBox_advanced {
+    display:none;
+}
+.infoItem {
+    margin-bottom: 0.3rem;
+}
+.infoItemContent {
+    font-size: 0.24rem;
+    margin-top: 0.3rem;
+}
+.infoItemContent.infoItemTable {
+    margin-top: 0;
+}
+.infoItemTitle {
+    font-size: 0.32rem;
+    width: 100%;
+    background-color: #ffad00;
+    height: 0.68rem;
+    line-height: 0.68rem;
+    padding-left: 0.3rem;
+    box-sizing: border-box;
+}
+table {
+    font-size: 0.24rem;
+    width: 7.1rem;
+    text-align: justify;
+    border-collapse: collapse;
+    text-align: center;
+}
+table td, table th {
+    border: 2px solid #ffad00;
+    padding: 0.16rem 0.04rem;
+    box-sizing: border-box;
+    font-weight: 500;
+}
+.colspan4 td, .colspan4  th {
+    width: 1.7rem;
+}
+.colspan4 .tdTitle {
+    width: 1.86rem;
+}
+.colspan4 .tdTitle .justify-text {
+    height: 0.32rem;
+}
+.infoItemContent a {
+    text-decoration: underline;
+    color: #ffad00;
+}
+.tdContent {
+    text-align:center;
+}
+p {
+    margin: 0 0;
+}

@@ -1,0 +1,81 @@
+﻿using Microsoft.AspNetCore.Http;
+using Siia.DataCore.DataModel;
+using Siia.IRepository;
+using Siia.IService;
+using Siia.Model.Infrastructure;
+using Siia.ModelViews.SearchView;
+using Siia.ModelViews.Views;
+using Siia.Service.Infrastructure;
+using System;
+using System.Threading.Tasks;
+
+namespace Siia.Service
+{
+    public class {0}Service : BaseService<{0}, int>, I{0}Service
+    {
+        private readonly I{0}Repository _repository;
+        public {0}Service(I{0}Repository repository, IHttpContextAccessor httpContext) : base(repository, httpContext)
+        {
+            this._repository = repository;
+        }
+
+
+        /// <summary>
+        /// 分页查询
+        /// </summary>
+        /// <param name="search"></param>
+        /// <returns></returns>
+        public async Task<IPagedList<{0}>> GetPageListAsync({1} search)
+        {
+            return await this._repository.GetPageListAsync(search);
+        }
+
+        /// <summary>
+        /// 分页查询
+        /// </summary>
+        /// <param name="search"></param>
+        /// <returns></returns>
+        public async Task<IPagedList<{0}View>> GetPageViewListAsync({1} search)
+        {
+            return await this._repository.GetPageViewListAsync(search);
+        }
+
+        /// <summary>
+        /// 编辑
+        /// </summary>
+        /// <param name="view"></param>
+        /// <returns></returns>
+        public async Task<RespondView<{1}>> Edit({1} view)
+        {
+            var result = new RespondView<{1}>();
+
+            if (view == null)
+            {
+                result.Message = "参数错误";
+                return result;
+            }
+
+            #region 验证部分
+
+            #endregion
+
+            if (view.Id <= 0)
+            {
+                var id = await this._repository.CreateAsync(view);
+                result.Status = id > 0;
+                view.Id = id;
+                result.Data = view;
+                result.Message = !(result.Status ?? false) ? "操作失败" : "添加成功";
+            }
+            else
+            {
+                result.Status = await this._repository.UpdateAsync(view);
+                result.Message = !(result.Status ?? false) ? "操作失败" : "编辑成功";
+                result.Data = view;
+            }
+            return result;
+        }
+
+    }
+}
+
